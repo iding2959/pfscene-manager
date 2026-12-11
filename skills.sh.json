@@ -1,0 +1,11 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "pfscene",
+      "description": "pfSense 管理技能：端口转发（NAT Port Forward）增删改查/启停/应用、声明式同步、内网主机索引、别名与分隔符查询",
+      "skills": ["pfscene-manager", "pfscene-manager-en"]
+    }
+  ]
+}
