@@ -46,6 +46,26 @@ npx skills add iding2959/pfscene-manager -g
 ~/.claude/skills/pfscene-manager/scripts/pfscene.py --help
 ```
 
+## 本地开发 / DSH 软链安装
+
+DSH（以及本机其它 agent）用**软链**指向仓库内的 skill 目录：改仓库即时生效，不用重装。
+仓库里的 `skills/pfscene-manager/` 是唯一真源，`~/.agents/skills/` 下只是一个指针。
+
+```bash
+# 中文版（DSH 技能目录直接可见）
+ln -sfn /home/iding/othrt/pfscene-manager/skills/pfscene-manager ~/.agents/skills/pfscene-manager
+
+# 英文版（可选；装了会在技能列表里多一条 pfscene-manager-en）
+ln -sfn /home/iding/othrt/pfscene-manager/skills/pfscene-manager-en ~/.agents/skills/pfscene-manager-en
+
+# 验证
+ls -l ~/.agents/skills/pfscene-manager
+python3 ~/.agents/skills/pfscene-manager/scripts/pfscene.py --help
+```
+
+软链后改 `SKILL.md` / `references/` / 脚本，下一次会话直接生效，不需要重启 `dsh web`。
+要卸载就 `rm ~/.agents/skills/pfscene-manager`（只删指针，不动仓库）。
+
 ## 配置
 
 凭据只从参数/环境变量/配置文件读，**绝不写进代码**。优先级：命令行参数 > 环境变量 > 配置文件 > 默认值。
